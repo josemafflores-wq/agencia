@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas Digitales & Ads | Estrategia Clara</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { black: '#111111' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #111111;
+            overflow-x: hidden;
+        }
+
+        /* Canvas del Fractal (Detrás de todo) */
+        #fractal-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* Al fondo */
+            opacity: 1; 
+            pointer-events: none;
+        }
+
+        section {
+            position: relative;
+            z-index: 10; /* Contenido por encima */
+        }
+
+        /* Botón CTA */
+        .cta-btn-primary {
+            background: #111111;
+            color: #ffffff;
+            position: relative;
+            z-index: 999;
+            box-shadow: 0 4px 14px 0 rgba(0,0,0,0.39);
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .cta-btn-primary:hover {
+            transform: scale(1.02);
+            background: #000000;
+        }
+
+        /* Estilo tarjeta limpia */
+        .clean-card {
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            transition: all 0.4s ease;
+        }
+        .clean-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #111111;
+        }
+
+        /* Perspectiva 3D para la animación */
+        .perspective-container {
+            perspective: 1500px;
+        }
+        .rotate-3d-element {
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+    <canvas id="fractal-canvas"></canvas>
+
+    <section class="min-h-screen flex flex-col justify-center px-6 md:px-20 relative pt-24 pb-20 bg-transparent">
+        <div class="max-w-6xl mx-auto w-full relative z-20">
+            
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-semibold tracking-tighter leading-[1] mb-8" id="hero-title">
+                Ayudo a negocios <br>
+                <span class="text-gray-400">a conseguir clientes</span> <br>
+                con sistemas claros.
+            </h1>
+            
+            <div class="mb-12 relative z-50" id="hero-btn-container">
+                <a href="mailto:tuemail@ejemplo.com" class="cta-btn-primary px-10 py-5 rounded-full font-medium text-lg tracking-wide">
+                    Reservar llamada 15 min
+                </a>
+                <div class="mt-4 flex items-center text-sm text-gray-600 font-medium">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
+                    Agenda abierta: Enero 2024
+                </div>
+            </div>
+
+            <p class="text-xl md:text-2xl text-gray-600 font-light max-w-2xl leading-relaxed" id="hero-subtitle">
+                Diseño web estratégico + Publicidad que funciona. <br>
+                Sin humo. Solo resultados.
+            </p>
+        </div>
+    </section>
+
+    <section class="min-h-[50vh] bg-black text-white relative z-30 flex items-center justify-center perspective-container overflow-hidden py-20" id="problem-section">
+        
+        <div class="max-w-5xl mx-auto px-6 text-center rotate-3d-element" id="rotating-block">
+            
+            <div class="space-y-6">
+                <h2 class="text-gray-500 text-xs md:text-sm uppercase tracking-[0.5em] mb-8 font-bold">La realidad</h2>
+                
+                <p class="text-3xl md:text-6xl font-bold tracking-tight leading-tight text-white">
+                    Tienes un buen producto, <br>
+                    <span class="text-gray-500">pero tu web no vende.</span>
+                </p>
+                
+                <div class="h-px w-10 bg-gray-800 mx-auto my-6"></div>
+                
+                <p class="text-3xl md:text-6xl font-bold tracking-tight leading-tight text-white">
+                    Inviertes en anuncios, <br>
+                    <span class="text-gray-500">y el dinero se esfuma.</span>
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="py-32 px-6 md:px-20 relative z-20 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+            
+            <div class="relative md:sticky md:top-32">
+                <h2 class="text-5xl md:text-7xl font-semibold mb-6 text-black tracking-tight">Simplifico <br>el sistema.</h2>
+                <div class="h-1 w-24 bg-black rounded-full"></div>
+            </div>
+            
+            <div class="space-y-8 text-lg md:text-2xl text-gray-600 font-light leading-relaxed">
+                <p class="text-black font-medium">Olvídate de tecnicismos complejos.</p>
+                <p>La mayoría de agencias te venden "diseño bonito" o "tráfico masivo". Yo uno las dos cosas con un solo objetivo: <strong>Rentabilidad</strong>.</p>
+                
+                <ul class="space-y-6 mt-12 text-base md:text-lg">
+                    <li class="flex items-center gap-6 border-b border-gray-100 pb-4">
+                        <span class="text-black font-bold text-xl">01</span>
+                        <span>Webs que convierten.</span>
+                    </li>
+                    <li class="flex items-center gap-6 border-b border-gray-100 pb-4">
+                        <span class="text-black font-bold text-xl">02</span>
+                        <span>Anuncios rentables.</span>
+                    </li>
+                    <li class="flex items-center gap-6 border-b border-gray-100 pb-4">
+                        <span class="text-black font-bold text-xl">03</span>
+                        <span>Automatización IA.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 overflow-hidden relative z-20 bg-black" id="services-wrapper">
+        <div class="px-6 md:px-20 mb-12">
+            <h2 class="text-sm uppercase tracking-[0.2em] text-white font-bold">Mis Herramientas</h2>
+        </div>
+        
+        <div class="flex gap-8 px-6 md:px-20 w-max" id="services-track">
+            <div class="clean-card w-[85vw] md:w-[450px] h-[500px] p-10 flex flex-col justify-between bg-white rounded-sm">
+                <div>
+                    <div class="w-14 h-14 bg-black text-white flex items-center justify-center mb-8 rounded-full">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-4 text-black">Diseño Web</h3>
+                    <p class="text-gray-500">Activos digitales rápidos y persuasivos.</p>
+                </div>
+                <div class="text-sm text-gray-400 pt-6 border-t border-gray-200 font-mono uppercase">Webflow • WordPress</div>
+            </div>
+
+            <div class="clean-card w-[85vw] md:w-[450px] h-[500px] p-10 flex flex-col justify-between bg-white rounded-sm">
+                <div>
+                    <div class="w-14 h-14 bg-black text-white flex items-center justify-center mb-8 rounded-full">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-4 text-black">Google & Meta Ads</h3>
+                    <p class="text-gray-500">Campañas que traen clientes, no solo clics.</p>
+                </div>
+                <div class="text-sm text-gray-400 pt-6 border-t border-gray-200 font-mono uppercase">SEM • Social Ads</div>
+            </div>
+
+            <div class="clean-card w-[85vw] md:w-[450px] h-[500px] p-10 flex flex-col justify-between bg-white rounded-sm">
+                <div>
+                    <div class="w-14 h-14 bg-black text-white flex items-center justify-center mb-8 rounded-full">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h3 class="text-3xl font-semibold mb-4 text-black">Automatización + IA</h3>
+                    <p class="text-gray-500">Sistemas inteligentes para ahorrar tiempo.</p>
+                </div>
+                <div class="text-sm text-gray-400 pt-6 border-t border-gray-200 font-mono uppercase">Zapier • OpenAI</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 relative z-20 bg-white border-t border-gray-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-sm text-gray-400 mb-8 uppercase tracking-[0.3em] font-bold">Inversión Mensual</h2>
+            <div class="text-6xl md:text-9xl font-bold text-black mb-8 tracking-tighter" id="price-tag">
+                600€ <span class="text-4xl text-gray-300 font-light mx-4">-</span> 900€
+            </div>
+            <p class="text-2xl text-gray-500 font-light">Sin permanencia.</p>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 text-center relative z-20 bg-black text-white">
+        <div class="max-w-3xl mx-auto space-y-10">
+            <h2 class="text-4xl md:text-6xl font-medium leading-tight">
+                ¿Hablamos?
+            </h2>
+            <a href="mailto:tuemail@ejemplo.com" class="bg-white text-black px-12 py-6 rounded-full text-xl font-bold hover:scale-105 transition-transform duration-300 shadow-2xl inline-block">
+                Reservar llamada
+            </a>
+        </div>
+        <footer class="mt-32 pt-10 text-gray-500 text-sm border-t border-gray-800">
+            © 2024 Tu Agencia.
+        </footer>
+    </section>
+
+    <script>
+        // --- 1. CONFIGURACIÓN FRACTALES ---
+        const canvas = document.getElementById('fractal-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const particleCount = window.innerWidth < 768 ? 60 : 220;
+        const connectionDistance = window.innerWidth < 768 ? 100 : 120;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.size = Math.random() * 2;
+            }
+            update(scrollSpeed) {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.y += scrollSpeed * 0.2; 
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height;
+                if (this.y > height) this.y = 0;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; 
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        for (let i = 0; i < particleCount; i++) { particles.push(new Particle()); }
+
+        let lastScrollY = window.scrollY;
+        function animate() {
+            const currentScrollY = window.scrollY;
+            const scrollSpeed = currentScrollY - lastScrollY;
+            lastScrollY = currentScrollY;
+            ctx.clearRect(0, 0, width, height);
+            
+            particles.forEach(p => {
+                p.update(scrollSpeed * 0.1);
+                p.draw();
+            });
+
+            particles.forEach((p1, i) => {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p1.x - p2.x;
+                    const dy = p1.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < connectionDistance) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 0, 0, ${0.25 - dist/connectionDistance * 0.25})`;
+                        ctx.lineWidth = 0.4;
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+
+        // --- 2. ANIMACIONES GSAP ---
+        const lenis = new Lenis({ duration: 1.2, smooth: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // HERO
+        gsap.from("#hero-title", { opacity: 0, y: 50, duration: 1, delay: 0.2 });
+        gsap.from("#hero-btn-container", { opacity: 0, y: 30, duration: 1, delay: 0.4 });
+        gsap.from("#hero-subtitle", { opacity: 0, y: 30, duration: 1, delay: 0.6 });
+
+        // SECCIÓN PROBLEMA
+        gsap.fromTo("#rotating-block", 
+            { 
+                rotationX: 75,   
+                opacity: 0.2,    
+                scale: 0.8,
+                y: 100           
+            },
+            {
+                rotationX: 0,    
+                opacity: 1,      
+                scale: 1,        
+                y: 0,
+                ease: "none",    
+                scrollTrigger: {
+                    trigger: "#problem-section",
+                    start: "top bottom", 
+                    end: "center center", 
+                    scrub: 1 
+                }
+            }
+        );
+
+
+        // Scroll Horizontal
+        let track = document.getElementById("services-track");
+        gsap.to(track, {
+            x: () => -(track.scrollWidth - window.innerWidth + 100),
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#services-wrapper",
+                pin: true,
+                scrub: 1,
+                start: "top top",
+                end: () => "+=" + track.scrollWidth,
+            }
+        });
+
+        // Precios
+        gsap.from("#price-tag", {
+            scrollTrigger: { trigger: "#price-tag", start: "top 80%" },
+            scale: 0.8, opacity: 0, duration: 1, ease: "back.out(1.7)"
+        });
+    </script>
+</body>
+</html>
